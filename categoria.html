@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categorías | PLANTIPS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="categoria.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+      <img src="fotos/logo-agrodeet.png" alt="Logo" class="logo" />
+      <nav>
+        <a href="feed.html">Inicio</a>
+        <a href="categoria.html" class="active">Categoría</a>
+        <a href="#">Perfil</a>
+      </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      <h1 id="saludo">Explora por Categoría 🌿</h1>
+      <p>Selecciona una categoría para ver sus consejos y tips personalizados.</p>
+
+      <!-- Cuadros de categorías -->
+      <div class="categorias-grid">
+        <div class="categoria-card" data-categoria="riego">
+          <h3>💧 Riego</h3>
+          <p>Consejos sobre hidratación y frecuencia adecuada.</p>
+        </div>
+
+        <div class="categoria-card" data-categoria="luz">
+          <h3>☀️ Luz</h3>
+          <p>Guía para colocar tus plantas según la luz ideal.</p>
+        </div>
+
+        <div class="categoria-card" data-categoria="fertilizante">
+          <h3>🍃 Fertilizantes</h3>
+          <p>Usa abonos naturales para mantener tus plantas fuertes.</p>
+        </div>
+
+        <div class="categoria-card" data-categoria="macetas">
+          <h3>🪴 Macetas</h3>
+          <p>Aprende a elegir el tipo de maceta ideal con drenaje.</p>
+        </div>
+      </div>
+
+      <!-- Tip mostrado al hacer clic -->
+      <div id="tip-contenido" class="tip-contenido oculto">
+        <div class="tip-card">
+          <h2 id="tip-titulo"></h2>
+          <p id="tip-texto"></p>
+          <button id="btn-volver">← Volver a categorías</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  // Mostrar nombre del usuario si existe
+  const emailGuardado = localStorage.getItem("usuarioEmail");
+  if (emailGuardado) {
+    document.getElementById("saludo").textContent = `Hola, ${emailGuardado} 🌿`;
+  }
+
+  const categorias = document.querySelectorAll(".categoria-card");
+  const contenedorTips = document.getElementById("tip-contenido");
+  const tipTitulo = document.getElementById("tip-titulo");
+  const tipTexto = document.getElementById("tip-texto");
+  const btnVolver = document.getElementById("btn-volver");
+  const grid = document.querySelector(".categorias-grid");
+
+  // Nuevos tips por categoría (múltiples por cada una)
+  const tips = {
+    riego: {
+      titulo: "💧 Riego inteligente",
+      textos: [
+        "Usa agua de lluvia y evita regar en horas de sol intenso.",
+        "Prueba el riego por absorción colocando la maceta sobre un plato con agua.",
+        "Verifica que la tierra esté seca antes de volver a regar."
+      ]
+    },
+    luz: {
+      titulo: "☀️ Luz indirecta",
+      textos: [
+        "Las plantas de interior prefieren luz suave cerca de ventanas.",
+        "Evita el sol directo prolongado para no quemar las hojas.",
+        "Gira tus macetas cada semana para que crezcan equilibradas."
+      ]
+    },
+    fertilizante: {
+      titulo: "🍃 Fertilizante natural",
+      textos: [
+        "Prepara compost casero con restos de frutas y verduras.",
+        "Usa cáscaras de huevo trituradas como fuente de calcio.",
+        "Evita fertilizar en invierno cuando el crecimiento es lento."
+      ]
+    },
+    macetas: {
+      titulo: "🪴 Macetas con drenaje",
+      textos: [
+        "Asegúrate de que tus macetas tengan agujeros en la base.",
+        "Usa piedras o grava en el fondo para mejorar el drenaje.",
+        "Prefiere macetas de barro para mejor transpiración de raíces."
+      ]
+    }
+  };
+
+  categorias.forEach(cat => {
+    cat.addEventListener("click", () => {
+      const tipo = cat.dataset.categoria;
+      const tip = tips[tipo];
+
+      tipTitulo.textContent = tip.titulo;
+
+      // Mostrar múltiples tips como lista
+      tipTexto.innerHTML = "<ul>" + tip.textos.map(t => `<li>${t}</li>`).join("") + "</ul>";
+
+      grid.classList.add("oculto");
+      contenedorTips.classList.remove("oculto");
+    });
+  });
+
+  btnVolver.addEventListener("click", () => {
+    contenedorTips.classList.add("oculto");
+    grid.classList.remove("oculto");
+  });
+</script>
+
+</body>
+</html>
+

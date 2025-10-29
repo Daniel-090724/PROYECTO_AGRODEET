@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Instalación - AgroDeet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .manual-nav {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .manual-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .manual-nav a {
+            text-decoration: none;
+            color: #2E8B57;
+            padding: 12px 24px;
+            border: 2px solid #2E8B57;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .manual-nav a:hover {
+            background: #2E8B57;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2E8B57;
+            border-bottom: 3px solid #3CB371;
+            padding-bottom: 0.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+        }
+
+        .section h3 {
+            color: #2E8B57;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.4rem;
+        }
+
+        .requirement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .requirement-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #2E8B57;
+            transition: transform 0.3s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .requirement-card h4 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3CB371;
+        }
+
+        .step-number {
+            background: #2E8B57;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #3CB371;
+        }
+
+        .code-block code {
+            display: block;
+            line-height: 1.5;
+        }
+
+        .terminal {
+            background: #1a202c;
+            color: #68d391;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal::before {
+            content: "💻 Terminal";
+            display: block;
+            color: #90cdf4;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+            border: 2px dashed #a0aec0;
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #4a5568;
+        }
+
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .error-box {
+            background: #fed7d7;
+            border-left: 5px solid #e53e3e;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .solution-box {
+            background: #c6f6d5;
+            border-left: 5px solid #38a169;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .env-example {
+            background: #edf2f7;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: "✅";
+            font-size: 1.1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #2E8B57;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666;
+            border-top: 2px solid #e9ecef;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .manual-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .manual-nav a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .step {
+                flex-direction: column;
+                gap: 15px;
+            }
+        .captura {
+    width: 100%;        /* Ocupa todo el ancho disponible del contenedor */
+    max-width: 600px;   /* Ancho máximo opcional */
+    border-radius: 8px; /* Bordes redondeados */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra suave */
+    margin: 1rem 0;     /* Espacio arriba y abajo */
+    display: block;
+}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 AgroDeet</h1>
+            <p class="subtitle">Manual de Instalación - Red Social para Cultivo Urbano</p>
+        </header>
+
+        <nav class="manual-nav">
+            <ul>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#requisitos">Requisitos</a></li>
+                <li><a href="#preparacion">Preparación</a></li>
+                <li><a href="#instalacion">Instalación</a></li>
+                <li><a href="#configuracion">Configuración</a></li>
+                <li><a href="#verificacion">Verificación</a></li>
+                <li><a href="#problemas">Solución de Problemas</a></li>
+                <li><a href="#anexos">Anexos</a></li>
+            </ul>
+        </nav>
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <section id="introduccion" class="section">
+            <h2>📖 Introducción</h2>
+            
+            <div class="requirement-card">
+                <h3>Descripción del Software</h3>
+                <p><strong>AgroDeet</strong> es una red social moderna desarrollada con FastAPI y MongoDB, diseñada específicamente para entusiastas del cultivo urbano. Permite compartir fotos, consejos y experiencias de jardinería urbana.</p>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Propósito del Manual</h3>
+                <p>Este documento proporciona instrucciones detalladas para instalar y configurar AgroDeet en un entorno de desarrollo local.</p>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Público Objetivo</h3>
+                <ul class="checklist">
+                    <li>👨‍💻 Desarrolladores que contribuirán al proyecto</li>
+                    <li>🧪 Testers que necesitan entorno local para pruebas</li>
+                    <li>🛠️ Administradores de sistemas</li>
+                    <li>📚 Estudiantes de desarrollo de software</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REQUISITOS -->
+        <section id="requisitos" class="section">
+            <h2>💻 Requisitos del Sistema</h2>
+
+            <div class="requirement-grid">
+                <div class="requirement-card">
+                    <h4>🖥️ Hardware Mínimo</h4>
+                    <ul class="checklist">
+                        <li><strong>RAM:</strong> 4 GB</li>
+                        <li><strong>Procesador:</strong> Intel i5 o equivalente</li>
+                        <li><strong>Disco:</strong> 1 GB libre</li>
+                        <li><strong>Internet:</strong> Para descargas</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-card">
+                    <h4>🚀 Hardware Recomendado</h4>
+                    <ul class="checklist">
+                        <li><strong>RAM:</strong> 8 GB</li>
+                        <li><strong>Procesador:</strong> Intel i7 o equivalente</li>
+                        <li><strong>Disco:</strong> 2 GB libre</li>
+                        <li><strong>Internet:</strong> Conexión estable</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-card">
+                    <h4>⚙️ Sistema Operativo</h4>
+                    <ul class="checklist">
+                        <li>Windows 10/11</li>
+                        <li>macOS 10.15+</li>
+                        <li>Ubuntu 18.04+</li>
+                        <li>CentOS 8+</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-card">
+                    <h4>📦 Dependencias</h4>
+                    <ul class="checklist">
+                        <li><strong>Python:</strong> 3.8+</li>
+                        <li><strong>MongoDB:</strong> 4.4+</li>
+                        <li><strong>Git:</strong> 2.25+</li>
+                        <li><strong>Pip:</strong> Última versión</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="image-placeholder">
+                <img src="fotos\123.png" alt="Captura de pantalla de verificación de requisitos">
+                <p><strong>Captura del sistema verificando requisitos</strong></p>
+                <p>Imagen mostrando la verificación de versiones de Python</p>
+            </div>
+        </section>
+
+     <!-- SECCIÓN 3: PREPARACIÓN -->
+        <section id="preparacion" class="section">
+            <h2>🔧 Preparación del Entorno</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Instalación de Python</h3>
+                    <div class="terminal">
+# Windows (usando chocolatey)<br>
+choco install python<br><br>
+# macOS (usando homebrew)<br>
+brew install python<br><br>
+# Ubuntu/Debian<br>
+sudo apt update<br>
+sudo apt install python3 python3-pip
+                    </div>
+                    <div class="code-block">
+<code># Verificar instalación<br>python --version<br>pip --version</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Instalación de MongoDB</h3>
+                    <div class="terminal">
+# Windows: Descargar desde mongodb.com<br><br>
+# macOS<br>
+brew tap mongodb/brew<br>
+brew install mongodb-community<br><br>
+# Ubuntu<br>
+wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -<br>
+echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/6.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-6.0.list<br>
+sudo apt-get update<br>
+sudo apt-get install -y mongodb-org
+                    </div>
+                    <div class="code-block">
+<code># Iniciar MongoDB<br>sudo systemctl start mongod<br>sudo systemctl enable mongod</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Instalación de Git</h3>
+                    <div class="terminal">
+# Windows: Descargar desde git-scm.com<br><br>
+# macOS<br>
+brew install git<br><br>
+# Ubuntu<br>
+sudo apt install git
+                    </div>
+                    <div class="code-block">
+<code># Verificar instalación<br>git --version</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: INSTALACIÓN -->
+        <section id="instalacion" class="section">
+            <h2>📥 Pasos de Instalación</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Clonar el Repositorio</h3>
+                    <div class="terminal">
+git clone https://github.com/Evelin0999/AGRODEET/agrodeet.git<br>
+cd agrodeet
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Crear Entorno Virtual</h3>
+                    <div class="terminal">
+# Crear entorno virtual<br>
+python -m venv venv<br><br>
+# Activar entorno virtual<br>
+# Windows:<br>
+venv\Scripts\activate<br><br>
+# macOS/Linux:<br>
+source venv/bin/activate
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Instalar Dependencias</h3>
+                    <div class="terminal">
+# Instalar requirements<br>
+pip install -r requirements.txt<br><br>
+# Si no existe requirements.txt:<br>
+pip install fastapi uvicorn motor python-multipart<br>
+python-jose[cryptography] passlib[bcrypt] python-dotenv
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>
+                    <h3>Inicializar Base de Datos</h3>
+                    <div class="terminal">
+python init_database.py
+                    </div>
+                    <p>Este script creará las colecciones necesarias y datos de ejemplo.</p>
+                </div>
+            </div>
+
+            <div class="image-placeholder">
+                <i><foto>
+                <img src="fotos\1234.png">
+                <p><strong>Captura del proceso de instalación</strong></p>
+                <p>Terminal mostrando la instalación de dependencias exitosa</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CONFIGURACIÓN -->
+        <section id="configuracion" class="section">
+            <h2>⚙️ Configuración</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Archivo de Variables de Entorno</h3>
+                    <p>Crea un archivo <code>.env</code> en la raíz del proyecto:</p>
+                    <div class="env-example">
+<code># Base de datos<br>MONGO_URL=mongodb://localhost:27017/<br>DATABASE_NAME=agrodeet<br><br># Seguridad<br>SECRET_KEY=tu-clave-secreta-muy-segura-aqui<br>ALGORITHM=HS256<br><br># Servidor<br>HOST=0.0.0.0<br>PORT=8000<br>DEBUG=True</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Personalización</h3>
+                    <ul class="checklist">
+                        <li><strong>Cambiar puerto:</strong> Modificar <code>PORT</code> en <code>.env</code></li>
+                        <li><strong>Base de datos remota:</strong> Actualizar <code>MONGO_URL</code></li>
+                        <li><strong>Configuración de CORS:</strong> Para desarrollo frontend</li>
+                        <li><strong>Clave secreta:</strong> Generar una clave segura para producción</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="image-placeholder">
+                <i>📁</i>
+                <p><strong>Estructura del proyecto</strong></p>
+                <p>Diagrama mostrando la estructura de archivos y carpetas</p>
+                <img src="fotos\estructura.png">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: VERIFICACIÓN -->
+        <section id="verificacion" class="section">
+            <h2>✅ Verificación</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Ejecutar la Aplicación</h3>
+                    <div class="terminal">
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Verificar Instalación</h3>
+                    <div class="terminal">
+# Verificar que la aplicación corre<br>
+curl http://localhost:8000<br><br>
+# Verificar documentación API<br>
+# Abrir en navegador: http://localhost:8000/docs
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Pruebas Básicas</h3>
+                    <div class="terminal">
+# Probar endpoints básicos<br>
+curl http://localhost:8000/health<br>
+curl http://localhost:8000/api/posts
+                    </div>
+                </div>
+            </div>
+
+            
+        </section>
+
+        <!-- SECCIÓN 7: SOLUCIÓN DE PROBLEMAS -->
+        <section id="problemas" class="section">
+            <h2>🔧 Solución de Problemas</h2>
+
+            <div class="error-box">
+                <h3>❌ Error: "Puerto ya en uso"</h3>
+                <p><strong>Causa:</strong> Otro proceso está usando el puerto 8000</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <div class="terminal">
+# Encontrar proceso usando el puerto<br>
+netstat -ano | findstr :8000  # Windows<br>
+lsof -i :8000                 # macOS/Linux<br><br>
+# Matar proceso o cambiar puerto<br>
+python -m uvicorn main:app --reload --port 8001
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "MongoDB no conecta"</h3>
+                <p><strong>Causa:</strong> Servicio de MongoDB no está ejecutándose</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <div class="terminal">
+# Verificar estado de MongoDB<br>
+sudo systemctl status mongod  # Linux<br>
+brew services list            # macOS<br><br>
+# Iniciar MongoDB manualmente<br>
+sudo systemctl start mongod   # Linux<br>
+brew services start mongodb/brew/mongodb-community  # macOS
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "Módulo no encontrado"</h3>
+                <p><strong>Causa:</strong> Dependencias no instaladas correctamente</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <div class="terminal">
+# Verificar entorno virtual activado<br>
+which python<br>
+which pip<br><br>
+# Reinstalar dependencias<br>
+pip install -r requirements.txt --force-reinstall
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "Permisos denegados"</h3>
+                <p><strong>Causa:</strong> Falta de permisos para ejecutar scripts</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <div class="terminal">
+# En Linux/macOS, dar permisos de ejecución<br>
+chmod +x scripts/*.py<br><br>
+# En Windows, ejecutar PowerShell como administrador
+                    </div>
+                </div>
+            </div>
+
+        
+        </section>
+
+        <!-- SECCIÓN 8: ANEXOS -->
+        <section id="anexos" class="section">
+            <h2>📚 Anexos</h2>
+
+            <div class="requirement-card">
+                <h3>Estructura del Proyecto</h3>
+                <div class="code-block">
+<code>agrodeet/<br>├── main.py              # Aplicación principal<br>├── requirements.txt     # Dependencias<br>├── .env                # Variables de entorno<br>├── init_database.py    # Script de inicialización<br>├── models/             # Modelos de datos<br>├── routes/             # Endpoints de API<br>├── static/             # Archivos estáticos<br>└── templates/          # Plantillas (si aplica)</code>
+                </div>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Comandos Útiles</h3>
+                <div class="terminal">
+# Desarrollar con recarga automática<br>
+python -m uvicorn main:app --reload<br><br>
+# Producción con múltiples workers<br>
+python -m uvicorn main:app --workers 4 --host 0.0.0.0<br><br>
+# Ver dependencias instaladas<br>
+pip list<br><br>
+# Congelar dependencias<br>
+pip freeze > requirements.txt
+                </div>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Enlaces de Referencia</h3>
+                <ul class="checklist">
+                    <li><strong>Documentación FastAPI:</strong> https://fastapi.tiangolo.com/</li>
+                    <li><strong>Documentación MongoDB:</strong> https://docs.mongodb.com/</li>
+                    <li><strong>Documentación Uvicorn:</strong> https://www.uvicorn.org/</li>
+                    <li><strong>Repositorio del Proyecto:</strong> https://github.com/tu-usuario/agrodeet</li>
+                </ul>
+            </div>
+
+            <div class="requirement-card">
+                <h3>Contacto de Soporte Técnico</h3>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Evelin Tatiana Ortiz</h4>
+                        <p>evelintataianaortiz29@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Juan Gonzalez</h4>
+                        <p>juangonzalezp1228@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Daniel Lopez</h4>
+                        <p>lopezbedoyadanielesteban9@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Sebastian Acosta</h4>
+                        <p>sebastianacostajaramillo@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>AgroDeet - Manual de Instalación</strong></p>
+            <p>Versión 1.0 | Última actualización: Diciembre 2024</p>
+            <p>© 2024 AgroDeet. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto de destacado al hacer scroll a una sección
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar estilos iniciales y observar las secciones
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Copiar código al hacer clic en bloques de código
+        document.querySelectorAll('.code-block, .terminal').forEach(block => {
+            block.style.cursor = 'pointer';
+            block.title = 'Haz clic para copiar';
+            
+            block.addEventListener('click', async () => {
+                const text = block.textContent;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    const originalBackground = block.style.background;
+                    block.style.background = '#2E8B57';
+                    setTimeout(() => {
+                        block.style.background = originalBackground;
+                    }, 200);
+                } catch (err) {
+                    console.error('Error al copiar: ', err);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario - AgroDeet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .manual-nav {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .manual-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .manual-nav a {
+            text-decoration: none;
+            color: #2E8B57;
+            padding: 8px 16px;
+            border: 2px solid #2E8B57;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .manual-nav a:hover {
+            background: #2E8B57;
+            color: white;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2E8B57;
+            border-bottom: 3px solid #3CB371;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 i {
+            font-size: 1.5rem;
+        }
+
+        .convention {
+            background: #f8f9fa;
+            border-left: 4px solid #2E8B57;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .convention strong {
+            color: #2E8B57;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #3CB371;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #2E8B57;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .error-box {
+            background: #ffe6e6;
+            border-left: 4px solid #dc3545;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .solution-box {
+            background: #e6ffe6;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .faq-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #2E8B57;
+            margin-bottom: 0.5rem;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: #2E8B57;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #2E8B57;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .manual-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .manual-nav a {
+                width: 200px;
+                text-align: center;
+            }
+            
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AgroDeet</h1>
+            <p class="subtitle">Manual de Usuario - Red Social para Cultivo Urbano</p>
+        </header>
+
+        <nav class="manual-nav">
+            <ul>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#requisitos">Requisitos</a></li>
+                <li><a href="#primeros-pasos">Primeros Pasos</a></li>
+                <li><a href="#interfaz">Interfaz</a></li>
+                <li><a href="#funcionalidades">Funcionalidades</a></li>
+                <li><a href="#errores">Solución de Problemas</a></li>
+                <li><a href="#faq">Preguntas Frecuentes</a></li>
+                <li><a href="#glosario">Glosario</a></li>
+            </ul>
+        </nav>
+
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <section id="introduccion" class="section">
+            <h2>📖 Introducción</h2>
+            
+            <div class="feature-card">
+                <h3>¡Bienvenido a AgroDeet! 🌿</h3>
+                <p>AgroDeet es una red social moderna diseñada específicamente para entusiastas del cultivo urbano. Conecta con otros jardineros urbanos, comparte tus experiencias y aprende de la comunidad.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Propósito del Software</h3>
+                <p>AgroDeet te permite:</p>
+                <ul>
+                    <li>📸 Compartir fotos de tus cultivos y huertos urbanos</li>
+                    <li>💬 Interactuar con otros usuarios mediante likes y comentarios</li>
+                    <li>🌱 Aprender y compartir consejos de jardinería urbana</li>
+                    <li>👥 Conectar con personas de intereses similares</li>
+                    <li>🔍 Descubrir nuevas técnicas y variedades de cultivo</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>Público Objetivo</h3>
+                <p>Este manual está dirigido a:</p>
+                <ul>
+                    <li>👨‍🌾 <strong>Agricultores urbanos</strong> y aficionados a la jardinería</li>
+                    <li>🏙️ <strong>Personas</strong> que cultivan en balcones, terrazas y espacios pequeños</li>
+                    <li>👩‍🔬 <strong>Expertos</strong> en horticultura que quieren compartir conocimiento</li>
+                    <li>🏘️ <strong>Comunidades</strong> de vecinos con huertos compartidos</li>
+                    <li>📚 <strong>Estudiantes</strong> y aprendices de agricultura urbana</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>Convenciones Usadas</h3>
+                <div class="convention">
+                    <p><strong>Negritas:</strong> Se utilizan para elementos importantes y nombres de botones.</p>
+                </div>
+                <div class="convention">
+                    <p><code>Código:</code> Se utiliza para comandos técnicos y nombres de archivos.</p>
+                </div>
+                <div class="convention">
+                    <p>📝 <strong>Iconos:</strong> Indican tips y notas importantes.</p>
+                </div>
+                <div class="convention">
+                    <p>⚠️ <strong>Advertencias:</strong> Señalan información crítica que requiere atención.</p>
+                </div>
+                <div class="convention">
+                    <p>✅ <strong>Checklists:</strong> Muestran pasos a seguir o elementos completados.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <h3>Contacto de Soporte</h3>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Evelin Tatiana Ortiz</h4>
+                        <p>evelintataianaortiz29@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Juan Gonzalez</h4>
+                        <p>juangonzalezp1228@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Daniel Lopez</h4>
+                        <p>lopezbedoyadanielesteban9@gmail.com</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Sebastian Acosta</h4>
+                        <p>sebastianacostajaramillo@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REQUISITOS -->
+        <section id="requisitos" class="section">
+            <h2>💻 Requisitos del Sistema</h2>
+
+            <div class="feature-card">
+                <h3>Hardware Mínimo</h3>
+                <ul>
+                    <li>✅ <strong>RAM:</strong> 2 GB mínimo (4 GB recomendado)</li>
+                    <li>✅ <strong>Procesador:</strong> Intel Core i3 o equivalente</li>
+                    <li>✅ <strong>Espacio en disco:</strong> 100 MB libres</li>
+                    <li>✅ <strong>Conexión a Internet:</strong> Estable para cargar imágenes y contenido</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>Software Necesario</h3>
+                <ul>
+                    <li>✅ <strong>Sistema Operativo:</strong> Windows 8+, macOS 10.12+, Linux Ubuntu 16.04+</li>
+                    <li>✅ <strong>Navegador Web:</strong> Chrome 80+, Firefox 75+, Safari 12+, Edge 80+</li>
+                    <li>✅ <strong>Resolución:</strong> Mínimo 1024x768 pixels</li>
+                    <li>✅ <strong>JavaScript:</strong> Habilitado en el navegador</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: INSTALACIÓN -->
+        <section id="instalacion" class="section">
+            <h2>⚙️ Instalación y Configuración</h2>
+
+            <div class="feature-card">
+                <h3>Para Usuarios Finales (Acceso Web)</h3>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Abre tu navegador web</strong>
+                        <p>Ve a: <code>hfile:///C:/Users/Aprendiz/Documents/DANIEL%20LOPEZ/AGRODEET_sus-20251027T130442Z-1-001/AGRODEET_sus/login.html</code></p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Regístrate en la plataforma</strong>
+                        <p>Haz clic en <strong>"Crear Cuenta"</strong> en la página de inicio</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Completa el formulario de registro</strong>
+                        <p>Ingresa tu información personal: nombre, email, contraseña</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Verifica tu email</strong>
+                        <p>Revisa tu bandeja de entrada y haz clic en el enlace de verificación</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Inicia sesión</strong>
+                        <p>Usa tus credenciales para acceder a la plataforma</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- SECCIÓN 4: PRIMEROS PASOS -->
+        <section id="primeros-pasos" class="section">
+            <h2>🚀 Primeros Pasos / Inicio Rápido</h2>
+
+            <div class="feature-card">
+                <h3>Guía de 5 Minutos para Empezar</h3>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Completa tu perfil</strong>
+                        <p>Agrega una foto de perfil y cuenta sobre tus intereses en jardinería urbana</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Publica tu primera foto</strong>
+                        <p>Comparte una imagen de tus plantas o huerto con una descripción</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Sigue a otros usuarios</strong>
+                        <p>Encuentra y sigue a personas con intereses similares</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Interactúa con la comunidad</strong>
+                        <p>Da likes y comenta en publicaciones que te gusten</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Explora contenido</strong>
+                        <p>Usa los hashtags para descubrir publicaciones sobre tus temas favoritos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: INTERFAZ -->
+        <section id="interfaz" class="section">
+            <h2>🎨 Descripción de la Interfaz de Usuario</h2>
+
+            <div class="feature-card">
+                <h3>Estructura Principal</h3>
+                <div style="background: #f0f0f0; padding: 1rem; border-radius: 5px; font-family: monospace;">
+                    ┌─── HEADER ───┐<br>
+                    │ Logo | Buscar | Notificaciones | Perfil │<br>
+                    ├─── FEED ─────┤<br>
+                    │  + Publicar Nueva Foto     │<br>
+                    │  ┌─────────────────────┐   │<br>
+                    │  │  Foto del Usuario   │   │<br>
+                    │  │  Descripción        │   │<br>
+                    │  │  👍 Likes 💬 Comentar │  │<br>
+                    │  └─────────────────────┘   │<br>
+                    │  ... más publicaciones ... │<br>
+                    └─── SIDEBAR ──┤<br>
+                    │   👤 Mi Perfil    │<br>
+                    │   🌟 Mis Favoritos │<br>
+                    │   👥 Seguidores    │<br>
+                    │   🔍 Explorar      │<br>
+                    │   ⚙️ Configuración  │<br>
+                    └─────────────────┘
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <h3>Menú Principal</h3>
+                <ul>
+                    <li>🏠 <strong>Inicio:</strong> Feed principal con publicaciones de usuarios que sigues</li>
+                    <li>🔍 <strong>Explorar:</strong> Descubre nuevos contenidos y usuarios</li>
+                    <li>📸 <strong>Publicar:</strong> Crear nueva publicación con foto y descripción</li>
+                    <li>👤 <strong>Perfil:</strong> Tu perfil personal y publicaciones</li>
+                    <li>🔔 <strong>Notificaciones:</strong> Likes, comentarios y nuevos seguidores</li>
+                    <li>⚙️ <strong>Configuración:</strong> Ajustes de cuenta y preferencias</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: FUNCIONALIDADES -->
+        <section id="funcionalidades" class="section">
+            <h2>🔧 Funcionalidades Principales</h2>
+
+            <div class="feature-card">
+                <h3>Crear Publicaciones</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Haz clic en "📸 Publicar"</strong>
+                        <p>Encuentra este botón en el menú superior</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Selecciona una foto</strong>
+                        <p>Elige una imagen de tu cultivo o huerto urbano</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Escribe una descripción</strong>
+                        <p>Comparte tips, consejos o simplemente cuenta tu experiencia</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Agrega hashtags</strong>
+                        <p>Usa etiquetas como <code>#TomatesUrbanos</code> <code>#HuertoEnBalcón</code></p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Haz clic en "Compartir"</strong>
+                        <p>Tu publicación será visible para la comunidad</p>
+                    </div>
+                </div>
+
+                <div class="convention">
+                    <p>📝 <strong>Ejemplo:</strong> "Mi primera cosecha de lechugas en el balcón! 🌱 Consejo: regar temprano en la mañana para evitar hongos. #HuertoUrbano #Lechugas #Consejos"</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <h3>Interacción Social</h3>
+                <ul>
+                    <li>👍 <strong>Like:</strong> Haz clic en el corazón para mostrar aprecio por una publicación</li>
+                    <li>💬 <strong>Comentar:</strong> Comparte tus experiencias o haz preguntas al autor</li>
+                    <li>🔁 <strong>Compartir:</strong> Comparte publicaciones interesantes con tus seguidores</li>
+                    <li>📌 <strong>Guardar:</strong> Guarda publicaciones para verlas después</li>
+                    <li>👥 <strong>Seguir:</strong> Sigue a usuarios cuyos contenidos te interesen</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>Gestión de Perfil</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Ve a "👤 Perfil"</strong>
+                        <p>Accede a tu perfil desde el menú principal</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Haz clic en "Editar Perfil"</strong>
+                        <p>Encuentra este botón en tu página de perfil</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Actualiza tu información</strong>
+                        <p>Agrega o modifica: foto de perfil, biografía, ubicación, intereses</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Guarda los cambios</strong>
+                        <p>Tu perfil se actualizará inmediatamente</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: SOLUCIÓN DE PROBLEMAS -->
+        <section id="errores" class="section">
+            <h2>🔧 Manejo de Errores y Solución de Problemas</h2>
+
+            <div class="error-box">
+                <h3>❌ Error: "No se puede cargar la imagen"</h3>
+                <p><strong>Causa:</strong> Archivo muy grande o formato no soportado</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <ul>
+                        <li>Usa imágenes menores a 5MB</li>
+                        <li>Formatos aceptados: JPG, PNG, WebP</li>
+                        <li>Comprime la imagen antes de subirla</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "Usuario ya existe"</h3>
+                <p><strong>Causa:</strong> El email o nombre de usuario ya está registrado</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <ul>
+                        <li>Usa un email diferente</li>
+                        <li>Prueba con un nombre de usuario único</li>
+                        <li>Recupera tu contraseña si ya tienes cuenta</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "Conexión perdida"</h3>
+                <p><strong>Causa:</strong> Problemas de internet o servidor</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <ul>
+                        <li>Verifica tu conexión a internet</li>
+                        <li>Recarga la página (F5)</li>
+                        <li>Espera unos minutos e intenta nuevamente</li>
+                        <li>Limpia la caché del navegador</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="error-box">
+                <h3>❌ Error: "Contraseña incorrecta"</h3>
+                <p><strong>Causa:</strong> Contraseña ingresada no coincide</p>
+                <div class="solution-box">
+                    <strong>Soluciones:</strong>
+                    <ul>
+                        <li>Verifica que el bloqueo de mayúsculas esté desactivado</li>
+                        <li>Usa la función "¿Olvidaste tu contraseña?"</li>
+                        <li>Asegúrate de estar usando la contraseña correcta</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8: PREGUNTAS FRECUENTES -->
+        <section id="faq" class="section">
+            <h2>❓ Preguntas Frecuentes (FAQ)</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Es gratuita AgroDeet?</div>
+                <p><strong>R:</strong> Sí, AgroDeet es completamente gratuita para todos los usuarios.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Puedo usar AgroDeet en mi teléfono?</div>
+                <p><strong>R:</strong> Sí, AgroDeet es totalmente responsive y funciona perfectamente en dispositivos móviles, tablets y computadoras.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Qué tipo de contenido puedo publicar?</div>
+                <p><strong>R:</strong> Puedes publicar fotos de tus cultivos, consejos de jardinería, preguntas, logros y experiencias relacionadas con agricultura urbana.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Cómo encuentro personas con mis mismos intereses?</div>
+                <p><strong>R:</strong> Usa la función "🔍 Explorar" y busca por hashtags como <code>#HierbasAromáticas</code> <code>#HuertoVertical</code> o por tipos de cultivo específicos.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Puedo eliminar una publicación?</div>
+                <p><strong>R:</strong> Sí, ve a tu publicación y haz clic en los tres puntos "⋯" y selecciona "Eliminar".</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Cómo cambio mi contraseña?</div>
+                <p><strong>R:</strong> Ve a "Configuración" → "Seguridad" → "Cambiar contraseña".</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">🤔 ¿Puedo desactivar mi cuenta temporalmente?</div>
+                <p><strong>R:</strong> Sí, en Configuración encontrarás la opción para desactivar tu cuenta temporalmente.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 9: GLOSARIO -->
+        <section id="glosario" class="section">
+            <h2>📚 Glosario</h2>
+
+            <div class="feature-card">
+                <h3>Términos de Red Social</h3>
+                <ul>
+                    <li><span class="glossary-term">Feed:</span> Lista principal de publicaciones de usuarios que sigues</li>
+                    <li><span class="glossary-term">Hashtag:</span> Etiqueta para categorizar contenido (#Ejemplo)</li>
+                    <li><span class="glossary-term">Like:</span> Expresión de aprobación a una publicación</li>
+                    <li><span class="glossary-term">Post:</span> Publicación individual en el feed</li>
+                    <li><span class="glossary-term">Seguidor:</span> Usuario que sigue tu contenido</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>Términos de Agricultura Urbana</h3>
+                <ul>
+                    <li><span class="glossary-term">Huerto vertical:</span> Cultivo en estructuras verticales para optimizar espacio</li>
+                    <li><span class="glossary-term">Hidroponía:</span> Cultivo sin suelo, usando soluciones nutritivas en agua</li>
+                    <li><span class="glossary-term">Compostaje:</span> Proceso de reciclar materia orgánica para crear abono</li>
+                    <li><span class="glossary-term">Germinación:</span> Proceso de desarrollo de una planta desde la semilla</li>
+                    <li><span class="glossary-term">Sustrato:</span> Medio de cultivo alternativo al suelo tradicional</li>
+                    <li><span class="glossary-term">Maceto-huerto:</span> Cultivo de hortalizas en macetas y contenedores</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>AgroDeet - Manual de Usuario</strong></p>
+            <p>Versión 1.0 | Última actualización: Diciembre 2024</p>
+            <p>© 2024 AgroDeet. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto de destacado al hacer scroll a una sección
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar estilos iniciales y observar las secciones
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

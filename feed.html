@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio | AGRODEET</title>
+  <link rel="stylesheet" href="feed.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    
+<aside class="sidebar">
+  <img src="fotos/logo-agrodeet.png" alt="Logo AGRODEET" class="logo" />
+  <nav>
+    <a href="feed.html" class="active">Inicio</a>
+    <a href="categoria.html">Categoría</a>
+    <a href="#">Perfil</a>
+  </nav>
+</aside>
+
+
+    <!-- 📝 Contenido principal -->
+    <main class="main-content">
+      <h1 id="saludo">Hola 🌿</h1>
+      <p>Bienvenido a tu red de tips de plantas. Comparte, comenta y guarda tus favoritos:</p>
+
+      <!-- 📝 Caja para publicar -->
+      <div class="create-post">
+        <div class="post-header">
+          <img src="fotos/avatar-1.webp" alt="Tu avatar" class="avatar" />
+          <textarea id="postText" placeholder="Comparte un tip o experiencia con tus plantas..." class="post-input"></textarea>
+        </div>
+        <div class="post-tools">
+          <label class="upload-btn">
+            📷 Subir imagen
+            <input type="file" id="postImage" accept="image/*" hidden />
+          </label>
+          <button class="publish-btn" id="publishBtn">Publicar</button>
+        </div>
+      </div>
+
+      <!-- 📰 Feed de publicaciones -->
+      <h2>Publicaciones recientes</h2>
+      <div class="feed" id="feedContainer">
+        <!-- Publicaciones existentes -->
+        <div class="post-card">
+          <div class="post-header">
+            <img src="fotos/avatar-2.webp" alt="Juan Pablo" class="avatar" />
+            <div>
+              <h4>Juan Pablo</h4>
+              <span>Hace 2 horas</span>
+            </div>
+          </div>
+          <p class="post-text">🌿 Hoy probé regar mis suculentas con agua de lluvia y se ven más vivas que nunca. ¡Recomendado!</p>
+          <img src="fotos/suculentas.jpeg" alt="Suculentas regadas" class="post-image" />
+          <div class="post-actions">
+            <button class="action-btn">👍 Me gusta</button>
+            <button class="action-btn">💬 Comentar</button>
+            <button class="action-btn">🔖 Guardar</button>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-header">
+            <img src="fotos/avatar-3.webp" alt="Carlos Ruiz" class="avatar" />
+            <div>
+              <h4>Carlos Ruiz</h4>
+              <span>Hace 5 horas</span>
+            </div>
+          </div>
+          <p class="post-text">☀️ Mis helechos están felices con luz indirecta cerca de la ventana. ¡No más hojas quemadas!</p>
+          <div class="post-actions">
+            <button class="action-btn">👍 Me gusta</button>
+            <button class="action-btn">💬 Comentar</button>
+            <button class="action-btn">🔖 Guardar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ✅ Script para saludo personalizado y publicaciones dinámicas -->
+  <script>
+    // Saludo personalizado
+    const emailGuardado = localStorage.getItem("usuarioEmail");
+    if (emailGuardado) {
+      document.getElementById("saludo").textContent = `Hola, ${emailGuardado} 🌿`;
+    }
+
+    // Publicar dinámicamente
+    document.getElementById("publishBtn").addEventListener("click", function () {
+      const text = document.getElementById("postText").value.trim();
+      const imageInput = document.getElementById("postImage");
+      const feed = document.getElementById("feedContainer");
+
+      if (text === "") {
+        alert("Escribe algo antes de publicar.");
+        return;
+      }
+
+      const postCard = document.createElement("div");
+      postCard.className = "post-card";
+
+      postCard.innerHTML = `
+        <div class="post-header">
+          <img src="fotos/avatar-1.webp" alt="Tú" class="avatar" />
+          <div>
+            <h4>Tú</h4>
+            <span>Ahora mismo</span>
+          </div>
+        </div>
+        <p class="post-text">${text}</p>
+      `;
+
+      if (imageInput.files.length > 0) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.className = "post-image";
+          postCard.appendChild(img);
+          addActions(postCard);
+          feed.prepend(postCard);
+        };
+        reader.readAsDataURL(imageInput.files[0]);
+      } else {
+        addActions(postCard);
+        feed.prepend(postCard);
+      }
+
+      document.getElementById("postText").value = "";
+      imageInput.value = "";
+    });
+
+    function addActions(postCard) {
+      const actions = document.createElement("div");
+      actions.className = "post-actions";
+      actions.innerHTML = `
+        <button class="action-btn">👍 Me gusta</button>
+        <button class="action-btn">💬 Comentar</button>
+        <button class="action-btn">🔖 Guardar</button>
+      `;
+      postCard.appendChild(actions);
+    }
+  </script>
+</body>
+</html>
+
+       
+

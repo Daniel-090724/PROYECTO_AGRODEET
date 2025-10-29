@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión | AGRODEET</title>
+  <link rel="stylesheet" href="login.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sección visual -->
+    <section class="visual">
+      <img src="fotos/logo-agrodeet.png" alt="Logo AGRODEET" class="logo-visual" />
+      <h2>AGRODEET</h2>
+      <p>Tips de horticultura urbana para todos</p>
+    </section>
+
+    <!-- Sección formulario -->
+    <section class="form-box">
+      <div class="glass-card">
+        <h1>Iniciar sesión</h1>
+        <form id="loginForm">
+          <input type="email" id="email" placeholder="Correo electrónico" required />
+          <input type="password" id="password" placeholder="Contraseña" required />
+          <button type="submit" class="btn">Entrar</button>
+        </form>
+        <div class="login-link">
+          <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ✅ Script funcional -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Evita el envío automático
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email.includes("@") || password.length < 4) {
+        alert("Por favor ingresa un correo válido y una contraseña de al menos 4 caracteres.");
+        return;
+      }
+
+      // Guardar el correo en localStorage
+      localStorage.setItem("usuarioEmail", email);
+
+      // Redirigir al feed
+      window.location.href = "feed.html";
+    });
+  </script>
+</body>
+</html>
